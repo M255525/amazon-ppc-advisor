@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PPC廣告建議">
+<script>try{if(localStorage.getItem('ppcAdvisorTheme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
 <style>
 :root{
   --bg:#0d0b1a; --panel:#161328; --panel2:#1e1a35; --border:#2c2650;
@@ -18,6 +19,23 @@
   --ok:#3ecf8e; --warn:#f5a623; --bad:#ff5c5c;
   --exact:#3ecf8e; --phrase:#4a9fd6; --broad:#f5a623;
 }
+
+/* 淺色背景主題 */
+html[data-theme="light"]{
+  --bg:#f5f4fb; --panel:#ffffff; --panel2:#f0eef9; --border:#d9d4ee;
+  --accent:#6a48f0; --accent-dark:#5333d6; --text:#1f1b35; --sub:#5f5880;
+  --ok:#14955f; --warn:#b86e00; --bad:#d63a3a;
+  --exact:#2bb57a; --phrase:#3a8cc4; --broad:#e3961a;
+  color-scheme:light;
+}
+html[data-theme="light"] header{background:linear-gradient(90deg,#ece7ff,#dcd3ff);}
+html[data-theme="light"] #marqueeBar{background:#1f1b35;}
+html[data-theme="light"] #marqueeTrack{color:#c9bbff;}
+html[data-theme="light"] #licenseGate{background:rgba(245,244,251,.96);}
+html[data-theme="light"] .modal-bg{background:rgba(31,27,53,.35);}
+html[data-theme="light"] .panel{box-shadow:0 1px 3px rgba(31,27,53,.06);}
+html[data-theme="light"] .btn-ghost.active{background:rgba(106,72,240,.1);}
+html[data-theme="light"] .license-badge{background:rgba(106,72,240,.1);}
 *{box-sizing:border-box;}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft JhengHei",sans-serif;}
 
@@ -146,6 +164,7 @@ footer{max-width:900px;margin:0 auto;padding:20px 20px 60px;display:flex;flex-di
 
 <div class="toplinks">
   <span id="licenseBadge" class="license-badge" style="display:none;"></span>
+  <button class="btn-ghost btn-sm" id="btnTheme" onclick="toggleTheme()" title="切換深色／淺色背景">☀️ 淺色背景</button>
   <button class="btn-ghost btn-sm" onclick="window.open('manual.html','_blank')">📖 操作手冊</button>
   <button class="btn-ghost btn-sm" onclick="openSettings()">🔑 API 金鑰設定（選用）</button>
 </div>
@@ -952,6 +971,21 @@ function downloadPracticeCertificate(){
 restoreIdentity();
 
 /* ================= 設定 / BYOK ================= */
+function applyThemeBtn(){
+  const light = document.documentElement.getAttribute('data-theme')==='light';
+  const b = document.getElementById('btnTheme');
+  if(b) b.textContent = light ? '🌙 深色背景' : '☀️ 淺色背景';
+  const m = document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', light ? '#f5f4fb' : '#7c5cff');
+}
+function toggleTheme(){
+  const light = document.documentElement.getAttribute('data-theme')!=='light';
+  if(light) document.documentElement.setAttribute('data-theme','light');
+  else document.documentElement.removeAttribute('data-theme');
+  try{ localStorage.setItem('ppcAdvisorTheme', light ? 'light' : 'dark'); }catch(e){}
+  applyThemeBtn();
+}
+document.addEventListener('DOMContentLoaded', applyThemeBtn);
 function openSettings(){
   const s = JSON.parse(localStorage.getItem('ppcAdvisorSettings')||'{}');
   document.getElementById('provider').value = s.provider||'';

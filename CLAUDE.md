@@ -7,6 +7,9 @@
 - 可匯入 `product-keyword-cloud`（跨境電商關鍵字文字雲）匯出的 CSV，它的四分類標籤直接對應比對類型。
 - Gemini 呼叫已套 `geminiModelFix()`（2026-11-09），Google 再下架模型時更新對照表即可。
 
+## 淺色背景
+頂列「☀️ 淺色背景／🌙 深色背景」按鈕切換（2026-12-14 加），存 localStorage `ppcAdvisorTheme`；`<head>` 內聯小腳本先套 `html[data-theme=light]` 避免閃爍。淺色只覆寫 CSS 變數＋標頭漸層／跑馬燈／閘門底色；練習證明圖檔（canvas）固定深色不跟著換。
+
 ## 序號授權
 - 全螢幕 `#licenseGate`，骨架沿用 `product-keyword-cloud`。後端是綁定共用試算表「**跨境電商工具**」的 Apps Script，獨立分頁「PPC序號」，12 個月期限。
 - 注意與「跨境電商產品標題」試算表名稱相近、容易搞混（見全域記憶 `google-sheets-similar-names-confusion`）。
